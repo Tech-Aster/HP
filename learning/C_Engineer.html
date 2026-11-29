@@ -1,0 +1,307 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Cコース：AIエンジニア | TechAster AI Learning</title><link rel="stylesheet" href="learning.css"></head>
+<body data-course="C">
+<header class="academy-header"><div class="academy-header__top"><a class="academy-mark" href="index.html">TECHASTER <span>/</span> AI-FDE LEARNING LAB</a><nav class="academy-nav" aria-label="学習メニュー"><a href="index.html">学習ポータル</a><a href="dashboard.html">ダッシュボード</a><a href="environment.html">実行環境</a><a href="glossary.html">用語集</a><a href="portfolio.html">ポートフォリオ</a></nav><span class="academy-private">LEARNING ENVIRONMENT</span></div><div class="academy-header__inner"><a class="academy-back" href="index.html">← 学習ポータルへ戻る</a><p class="eyebrow">AI ENGINEERING / TRACK 02</p><h1>Cコース：AIエンジニア</h1><p class="academy-header__lead">Python・RAG・Agent・API・Web UIを統合したAIアプリを開発する</p><div class="academy-header__meta"><span>14 DAYS / 42 HOURS</span><span>PYTHON · RAG · FASTAPI · STREAMLIT</span></div></div></header>
+<a class="skip-link" href="#main-content">本文へスキップ</a><main id="main-content">
+<section class="panel"><p class="eyebrow">COURSE PROGRESS</p><h2>このコースの完成プロジェクト</h2><p>TechAster AI Enterprise Assistant：PDFアップロード、検索、回答、根拠表示を行うWebアプリ</p>
+<div class="progressbar"><span id="progress-fill"></span></div><p id="progress-label" class="small">習得済みDAYを読み込み中</p><p class="small">講義実施チェックと「成果物」「説明」の2項目を記録します。2項目を確認すると習得済みチェックを付けられます。</p>
+<div class="progress-actions">
+<button data-action="choose-file" title="保存先のJSONファイルを一度選ぶと、以後の変更を自動更新します">保存先ファイルを設定</button>
+<button class="secondary" data-action="save-file">進捗ファイルへ保存</button>
+<button class="secondary" data-action="export">JSONをダウンロード</button>
+<button class="secondary" data-action="import">進捗ファイルを読み込む</button>
+<button class="secondary" data-action="reset">進捗をリセット</button>
+<button class="secondary" onclick="window.print()">印刷／PDF</button>
+</div>
+<p class="progress-status" data-save-status role="status" aria-live="polite">このブラウザに進捗を自動保存しています。</p>
+<p class="small">完了チェックとメモはすぐにブラウザへ保存されます。保存先を一度設定すると、変更のたびにJSONファイルも更新されます。「進捗ファイルへ保存」は書き込み許可を再確認します。「JSONをダウンロード」はバックアップ、「進捗ファイルを読み込む」は復元、「進捗をリセット」は全コースのチェックとメモを消去します。</p>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+</section>
+
+<section class="panel" id="environment">
+<p class="eyebrow">START HERE / WINDOWS + LINUX</p>
+<h2>学習環境を整える</h2>
+<p>Windowsを使いながら、開発作業はWSL2のUbuntu内で行います。PythonやライブラリをWindows側と混ぜず、コード・仮想環境・GitをLinux側にまとめます。</p>
+<div class="environment-status"><strong>教材編集環境で確認済み</strong><span>Ubuntu 22.04 / WSL2 · Python 3.10.12 · pip 利用可能</span></div>
+<div class="note">現在確認できたPython 3.10は2026年10月にサポート終了しています。システムPythonは置き換えず、uvでサポート中のPython 3.12を追加して各コース専用の仮想環境を使います。</div>
+<div class="environment-grid">
+<div class="environment-step"><span class="environment-step__number">01 / WINDOWS EXPLORER</span><h3>WSLのフォルダを開く</h3><p>エクスプローラーのアドレス欄へ貼り付けます。</p><pre><code>\\wsl.localhost\Ubuntu-22.04\home\pan\techaster-lp</code></pre><p>これは現在の教材リポジトリの場所です。別のPCではLinuxユーザー名に合わせてください。</p></div>
+<div class="environment-step"><span class="environment-step__number">02 / WSL TERMINAL</span><h3>UbuntuとPythonを確認</h3><p>まずWindows側でWSL2ディストリビューションを確認し、その後Ubuntuターミナルへ切り替えてPythonを確認します。</p><p><b>Windows PowerShell</b></p><pre><code>wsl --list --verbose</code></pre><p>VERSION欄が <code>2</code> のUbuntu名を確認します。Ubuntuがまだ無い場合はWindows PowerShellで <code>wsl --install -d Ubuntu-22.04</code> を実行し、再起動後にUbuntuを初回起動してLinuxユーザー名とパスワードを作成します（入力中に文字が見えないのは正常です）。<p><b>Ubuntu（WSL）</b></p><pre><code>uname -a
+python3 --version
+python3 -m pip --version</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">03 / PYTHON 3.12</span><h3>uvとPythonを準備</h3><p>uvはPython本体とコースごとの仮想環境を管理します。OS標準のPythonは変更しません。curlが未導入なら、先に <code>sudo apt update</code> と <code>sudo apt install -y curl</code> を実行してください。</p><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+uv python install 3.12
+uv python list</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">04 / PROJECT + VS CODE</span><h3>WSL内に作業場所を作る</h3><p>WSLのホームディレクトリに教材用フォルダを用意し、UbuntuターミナルからVS Codeを開きます。</p><pre><code>mkdir -p ~/techaster-ai/{B_FDE,C_Engineer,A_CAIO,shared}
+cd ~/techaster-ai/B_FDE
+code .</code></pre><p>VS Code for WindowsとWSL拡張を使います。VS Code未導入の場合はWindowsにVS Codeをインストールし、WSL拡張を追加します。プロジェクトをWindows側の <code>/mnt/c</code> に置かず、<code>/home/</code> 配下で作業します。</p></div>
+</div>
+<h3>コースごとのPython環境を作る</h3>
+<p>例ではBコースのフォルダを使います。Cコースは <code>C_Engineer</code>、Aコースは <code>A_CAIO</code> に読み替えます。</p>
+<pre><code>cd ~/techaster-ai/B_FDE
+uv venv --seed --python 3.12 .venv
+source .venv/bin/activate
+python --version
+python -m pip --version
+python -m pip install --upgrade pip</code></pre>
+<p>成功するとPythonは <code>3.12.x</code> と表示されます。作業を再開するときは、WSLターミナルでコースフォルダへ移動して <code>source .venv/bin/activate</code> を実行します。パッケージは仮想環境を有効にしてから <code>python -m pip install パッケージ名</code> で追加してください。</p>
+<p class="resource">公式ガイド：<a href="https://learn.microsoft.com/windows/wsl/filesystems" target="_blank" rel="noopener" title="新しいタブで開きます">WSLファイルの扱い</a> ／ <a href="https://learn.microsoft.com/windows/wsl/tutorials/wsl-vscode" target="_blank" rel="noopener" title="新しいタブで開きます">VS CodeとWSL</a> ／ <a href="https://devguide.python.org/versions/" target="_blank" rel="noopener" title="新しいタブで開きます">Pythonのサポート状況</a> ／ <a href="https://docs.astral.sh/uv/guides/install-python/" target="_blank" rel="noopener" title="新しいタブで開きます">uvでPythonを管理する</a></p>
+<h3>ローカルLLMを使う場合</h3>
+<p>Ollamaを使うB/Cコースでは、仮想環境とは別にWSLターミナルで公式Linux手順に沿ってインストールします（インストーラー実行にはネットワークが必要です）。導入後に別のUbuntuターミナルで <code>ollama serve</code> を起動し、最初のターミナルで <code>ollama pull llama3.2:3b</code> を実行します。インストール方法とモデル要件は<a href="https://docs.ollama.com/linux" target="_blank" rel="noopener" title="新しいタブで開きます">Ollama公式Linuxガイド</a>を確認してください。モデルの実行には数GB以上の空き容量が必要です。PCのメモリやGPUに合わせてモデルを選びます。</p>
+<div class="note">演習では架空データを使ってください。顧客情報・個人情報・機密文書を、許可なく外部サービスや学習用AIへ入力しないでください。</div>
+</section>
+
+<section class="panel beginner-guide"><p class="eyebrow">HOW TO STUDY / BEGINNER GUIDE</p><h2>初めての方は、毎日この手順で進めてください</h2><p class="execution-context"><b>実行場所：</b>Windows操作は「Windows PowerShell」またはエクスプローラーと明記します。それ以外のターミナルコマンドは、Windows Terminalで開いた<b>Ubuntu（WSL）</b>へ入力します。PythonコードはVS Codeのコースフォルダ内に <code>day01.py</code>〜<code>day14.py</code> として保存し、同じUbuntuターミナルで仮想環境を有効にして <code>python dayNN.py</code> を実行します。<code>pip install</code> 等をPythonファイルへ貼り付けません。</p><ol><li>最初に「学習目標」と用語を読み、分からない言葉は<a href="glossary.html">用語集</a>で確認します。</li><li>コードに「WSLターミナルで先に実行」とある場合、そのコマンドをUbuntuターミナルへ入力します。Pythonファイルへ貼り付けません。</li><li>「Pythonファイル」とあるコードは、VS Codeで指定された名前（例：<code>day01.py</code>）に保存します。ファイル名は自由記述の場合も <code>day01.py</code> にしてください。</li><li>WSLターミナルでコースフォルダへ移動してから <code>python day01.py</code> を実行。結果が表示されたら内容を確認します。エラーは全文をコピーし、原因と対応をメモします。</li><li>コードが複数日にまたがる時は、前の日の変数が残ると想定せず、各日のコードを単独で実行できるファイルにします。</li><li>作成物を保存し、自分の言葉で説明できたら「完了」にチェックします。チェックとメモは自動保存されます。</li></ol><p class="note">Aコースはコード演習の代わりに、指定された表・図・提案書を作成します。依存パッケージのインストールとPythonコードは別々の場所に記載しています。</p><p><a href="dashboard.html">ダッシュボードで次の課題を見る →</a>　<a href="portfolio.html">最終成果物を確認する →</a></p></section>
+
+<section class="panel course-outline-intro"><h2>14日間の学習計画</h2><p>左の章立てからDayを選ぶと該当箇所へ移動します。各日の「講義を実施」チェックと習得条件（成果物・説明）のチェックが自動保存されます。2つの習得条件を満たすと「このDAYを習得済みにする」を選べます。「↗」付きの教材リンクは外部サイトを新しいタブで開きます。毎日3時間（教材60分・演習90分・振り返り30分）が目安です。</p>
+<nav><a href="#day01">Day 01</a><a href="#day02">Day 02</a><a href="#day03">Day 03</a><a href="#day04">Day 04</a><a href="#day05">Day 05</a><a href="#day06">Day 06</a><a href="#day07">Day 07</a><a href="#day08">Day 08</a><a href="#day09">Day 09</a><a href="#day10">Day 10</a><a href="#day11">Day 11</a><a href="#day12">Day 12</a><a href="#day13">Day 13</a><a href="#day14">Day 14</a></nav></section>
+
+<article class="day card" id="day01">
+ <div class="dayhead"><span class="daynum">DAY 01</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-1"> 講義を実施</label></div>
+ <h3>Python環境・プロジェクト構成</h3>
+ <p><b>学習目標：</b>仮想環境、モジュール、パッケージ、設定分離、requirements.txtを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>仮想環境、モジュール、パッケージ、設定分離、requirements.txtを理解する。</p></div><div><b>90分｜実装・演習</b><p>C_Engineer用venvを作り、app/data/testsを分ける。</p></div><div><b>30分｜確認・記録</b><p>仮想環境と依存パッケージを分ける理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-1"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-1"><span><b>成果物：</b>READMEとrequirements.txtを作り、環境再構築手順を書く。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-1"><span><b>説明：</b>仮想環境と依存パッケージを分ける理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-1" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>cd ~/techaster-ai/C_Engineer
+uv venv --seed --python 3.12 .venv
+source .venv/bin/activate
+python -m pip install --upgrade pip</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>READMEとrequirements.txtを作り、環境再構築手順を書く。</p>
+ <p><b>理解度確認：</b>仮想環境と依存パッケージを分ける理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.python.org/ja/3/tutorial/" target="_blank" rel="noopener" title="新しいタブで開きます">Python公式チュートリアルを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-1" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day02">
+ <div class="dayhead"><span class="daynum">DAY 02</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-2"> 講義を実施</label></div>
+ <h3>Pythonデータ処理</h3>
+ <p><b>学習目標：</b>辞書、リスト内包表記、型、データ検証、ファイル操作を復習する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>辞書、リスト内包表記、型、データ検証、ファイル操作を復習する。</p></div><div><b>90分｜実装・演習</b><p>文書メタデータ（ID、ファイル名、種類、ページ）を管理する。</p></div><div><b>30分｜確認・記録</b><p>データ構造を用途に応じて選択できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-2"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-2"><span><b>成果物：</b>文書の追加・削除・検索処理を関数化する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-2"><span><b>説明：</b>データ構造を用途に応じて選択できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-2" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>documents = [{'id':1,'title':'就業規則','type':'pdf'},{'id':2,'title':'情報セキュリティ','type':'pdf'}]
+pdfs = [d for d in documents if d['type'] == 'pdf']
+print(pdfs)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>文書の追加・削除・検索処理を関数化する。</p>
+ <p><b>理解度確認：</b>データ構造を用途に応じて選択できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.python.org/ja/3/tutorial/" target="_blank" rel="noopener" title="新しいタブで開きます">Python公式チュートリアルを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-2" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day03">
+ <div class="dayhead"><span class="daynum">DAY 03</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-3"> 講義を実施</label></div>
+ <h3>クラス・例外処理</h3>
+ <p><b>学習目標：</b>クラス設計、責務分離、例外、ログ、型ヒントを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>クラス設計、責務分離、例外、ログ、型ヒントを理解する。</p></div><div><b>90分｜実装・演習</b><p>Documentクラスを作り、ファイル名・本文・ページ情報を保持する。</p></div><div><b>30分｜確認・記録</b><p>クラスの責務と例外処理の必要性を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-3"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-3"><span><b>成果物：</b>空ファイル、読めないファイル、長すぎる本文をテストする。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-3"><span><b>説明：</b>クラスの責務と例外処理の必要性を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-3" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>class Document:
+    def __init__(self, filename, content):
+        self.filename = filename
+        self.content = content
+    def summary(self):
+        return {'filename': self.filename, 'length': len(self.content)}
+
+doc = Document('rule.txt','勤務時間は9時から18時')
+print(doc.summary())</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>空ファイル、読めないファイル、長すぎる本文をテストする。</p>
+ <p><b>理解度確認：</b>クラスの責務と例外処理の必要性を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.python.org/ja/3/tutorial/" target="_blank" rel="noopener" title="新しいタブで開きます">Python公式チュートリアルを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-3" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day04">
+ <div class="dayhead"><span class="daynum">DAY 04</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-4"> 講義を実施</label></div>
+ <h3>PDF・テキスト・JSON処理</h3>
+ <p><b>学習目標：</b>PDF抽出、文字コード、JSON保存、ページ番号・メタデータを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>PDF抽出、文字コード、JSON保存、ページ番号・メタデータを理解する。</p></div><div><b>90分｜実装・演習</b><p>pypdfでPDFを読み、ページごとにテキストを抽出する。</p></div><div><b>30分｜確認・記録</b><p>テキストPDFと画像PDFの違い、OCRが必要な場合を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-4"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-4"><span><b>成果物：</b>複数ページ、空ページ、スキャン画像PDFの限界を確認する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-4"><span><b>説明：</b>テキストPDFと画像PDFの違い、OCRが必要な場合を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-4" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install pypdf</code></pre><p><b>Pythonファイル：</b></p><pre><code>from pypdf import PdfReader
+reader = PdfReader('data/manual.pdf')
+for i, page in enumerate(reader.pages):
+    print(i + 1, page.extract_text() or '')</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>複数ページ、空ページ、スキャン画像PDFの限界を確認する。</p>
+ <p><b>理解度確認：</b>テキストPDFと画像PDFの違い、OCRが必要な場合を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://pypdf.readthedocs.io/" target="_blank" rel="noopener" title="新しいタブで開きます">pypdf公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-4" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day05">
+ <div class="dayhead"><span class="daynum">DAY 05</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-5"> 講義を実施</label></div>
+ <h3>FastAPIによるAPI開発</h3>
+ <p><b>学習目標：</b>REST、Pydantic、エンドポイント、Swagger UI、HTTPエラーを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>REST、Pydantic、エンドポイント、Swagger UI、HTTPエラーを理解する。</p></div><div><b>90分｜実装・演習</b><p>質問受付APIを作り、Swagger UIからPOSTする。</p></div><div><b>30分｜確認・記録</b><p>GETとPOST、Pydanticの役割を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-5"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-5"><span><b>成果物：</b>空入力や不正なJSONを試し、APIの応答を確認する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-5"><span><b>説明：</b>GETとPOST、Pydanticの役割を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-5" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install 'fastapi[standard]'</code></pre><p><b>Pythonファイル：</b></p><pre><code>from fastapi import FastAPI
+from pydantic import BaseModel
+app = FastAPI()
+class Question(BaseModel):
+    text: str
+@app.get('/')
+def root(): return {'service':'TechAster AI'}
+@app.post('/question')
+def question(data: Question): return {'question':data.text,'status':'received'}</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>空入力や不正なJSONを試し、APIの応答を確認する。</p>
+ <p><b>理解度確認：</b>GETとPOST、Pydanticの役割を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://fastapi.tiangolo.com/tutorial/" target="_blank" rel="noopener" title="新しいタブで開きます">FastAPI公式チュートリアルを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-5" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day06">
+ <div class="dayhead"><span class="daynum">DAY 06</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-6"> 講義を実施</label></div>
+ <h3>LLM連携モジュール</h3>
+ <p><b>学習目標：</b>モデル設定、タイムアウト、エラー処理、応答形式、設定値の外部化を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>モデル設定、タイムアウト、エラー処理、応答形式、設定値の外部化を理解する。</p></div><div><b>90分｜実装・演習</b><p>Ollama呼び出しをllm.pyに分離し、FastAPIから再利用する。</p></div><div><b>30分｜確認・記録</b><p>例外処理とタイムアウトを設ける理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-6"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-6"><span><b>成果物：</b>Ollama停止、タイムアウト、空プロンプトをテストする。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-6"><span><b>説明：</b>例外処理とタイムアウトを設ける理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-6" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install requests</code></pre><p><b>Pythonファイル：</b></p><pre><code>import requests
+
+def generate(prompt):
+    r = requests.post('http://localhost:11434/api/chat', json={'model':'llama3.2:3b','stream':False,'messages':[{'role':'user','content':prompt}]}, timeout=120)
+    r.raise_for_status()
+    return r.json()['message']['content']</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>Ollama停止、タイムアウト、空プロンプトをテストする。</p>
+ <p><b>理解度確認：</b>例外処理とタイムアウトを設ける理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.ollama.com/api" target="_blank" rel="noopener" title="新しいタブで開きます">Ollama公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-6" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day07">
+ <div class="dayhead"><span class="daynum">DAY 07</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-7"> 講義を実施</label></div>
+ <h3>Embedding・Chroma</h3>
+ <p><b>学習目標：</b>Embedding、コレクション、永続化、検索件数、メタデータを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Embedding、コレクション、永続化、検索件数、メタデータを理解する。</p></div><div><b>90分｜実装・演習</b><p>Chromaに文書を登録し、質問で類似文書を検索する。</p></div><div><b>30分｜確認・記録</b><p>Embeddingと類似度検索の基本を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-7"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-7"><span><b>成果物：</b>10件以上の文書で検索結果を比較し、メタデータも保存する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-7"><span><b>説明：</b>Embeddingと類似度検索の基本を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-7" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install chromadb</code></pre><p><b>Pythonファイル：</b></p><pre><code>import chromadb
+client = chromadb.PersistentClient(path='./data/chroma')
+col = client.get_or_create_collection('knowledge')
+col.upsert(ids=['001','002'], documents=['AWSはクラウドサービスです。','AzureはMicrosoftのクラウドです。'])
+print(col.query(query_texts=['Microsoftのクラウド'], n_results=1)['documents'])</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>10件以上の文書で検索結果を比較し、メタデータも保存する。</p>
+ <p><b>理解度確認：</b>Embeddingと類似度検索の基本を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.trychroma.com/" target="_blank" rel="noopener" title="新しいタブで開きます">Chroma公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-7" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day08">
+ <div class="dayhead"><span class="daynum">DAY 08</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-8"> 講義を実施</label></div>
+ <h3>RAG本格実装</h3>
+ <p><b>学習目標：</b>Chunking、Overlap、Metadata、Retriever、出典表示を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Chunking、Overlap、Metadata、Retriever、出典表示を理解する。</p></div><div><b>90分｜実装・演習</b><p>PDF抽出→分割→Chroma登録→検索→LLM回答をつなぐ。</p></div><div><b>30分｜確認・記録</b><p>Chunk SizeとOverlapの影響、出典を保持する理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-8"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-8"><span><b>成果物：</b>ファイル名・ページ番号をメタデータに持たせ、回答根拠を表示する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-8"><span><b>説明：</b>Chunk SizeとOverlapの影響、出典を保持する理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-8" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>def split_text(text, size=500, overlap=50):
+    chunks = []
+    start = 0
+    while start &lt; len(text):
+        chunks.append(text[start:start+size])
+        start += size-overlap
+    return chunks
+
+print(split_text('サンプル文章'*100))</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>ファイル名・ページ番号をメタデータに持たせ、回答根拠を表示する。</p>
+ <p><b>理解度確認：</b>Chunk SizeとOverlapの影響、出典を保持する理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.trychroma.com/" target="_blank" rel="noopener" title="新しいタブで開きます">Chroma公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-8" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day09">
+ <div class="dayhead"><span class="daynum">DAY 09</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-9"> 講義を実施</label></div>
+ <h3>LangChainによるRAG</h3>
+ <p><b>学習目標：</b>Prompt、Model、Retriever、Runnableの接続とバージョン差を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Prompt、Model、Retriever、Runnableの接続とバージョン差を理解する。</p></div><div><b>90分｜実装・演習</b><p>LangChain対応のOllamaモデルとプロンプトを使う。</p></div><div><b>30分｜確認・記録</b><p>Retriever・Prompt・Modelの役割を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-9"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-9"><span><b>成果物：</b>従来コードとLangChain版の保守性・拡張性を比較する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-9"><span><b>説明：</b>Retriever・Prompt・Modelの役割を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-9" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install -U langchain langchain-ollama</code></pre><p><b>Pythonファイル：</b></p><pre><code>from langchain_ollama import ChatOllama
+from langchain_core.prompts import ChatPromptTemplate
+llm = ChatOllama(model='llama3.2:3b', temperature=0)
+prompt = ChatPromptTemplate.from_template('資料：{context}\n質問：{question}\n資料にない場合は不明と回答。')
+chain = prompt | llm
+print(chain.invoke({'context':'勤務時間は9時から18時','question':'勤務時間は？'}).content)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>従来コードとLangChain版の保守性・拡張性を比較する。</p>
+ <p><b>理解度確認：</b>Retriever・Prompt・Modelの役割を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.langchain.com/oss/python/learn" target="_blank" rel="noopener" title="新しいタブで開きます">LangChain公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-9" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day10">
+ <div class="dayhead"><span class="daynum">DAY 10</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-10"> 講義を実施</label></div>
+ <h3>AI Agent・Tool Calling</h3>
+ <p><b>学習目標：</b>Agent、Tool schema、引数検証、実行権限、人間承認を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Agent、Tool schema、引数検証、実行権限、人間承認を理解する。</p></div><div><b>90分｜実装・演習</b><p>文書検索と費用計算のToolを設計し、許可された処理だけ実行する。</p></div><div><b>30分｜確認・記録</b><p>Agentの権限・監査・承認が必要な理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-10"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-10"><span><b>成果物：</b>読み取り専用Toolと更新・送信などの副作用を持つToolを区別する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-10"><span><b>説明：</b>Agentの権限・監査・承認が必要な理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-10" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>def search_document(keyword, documents):
+    return [d for d in documents if keyword in d]
+
+def calculate_cost(monthly, months):
+    if monthly &lt; 0 or months &lt; 1: raise ValueError('入力を確認')
+    return monthly * months
+
+print(calculate_cost(50000,12))</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>読み取り専用Toolと更新・送信などの副作用を持つToolを区別する。</p>
+ <p><b>理解度確認：</b>Agentの権限・監査・承認が必要な理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.langchain.com/oss/python/langchain/agents" target="_blank" rel="noopener" title="新しいタブで開きます">LangChain公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-10" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day11">
+ <div class="dayhead"><span class="daynum">DAY 11</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-11"> 講義を実施</label></div>
+ <h3>Streamlit Web UI</h3>
+ <p><b>学習目標：</b>入力フォーム、セッション状態、ファイルアップロード、表示制御を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>入力フォーム、セッション状態、ファイルアップロード、表示制御を理解する。</p></div><div><b>90分｜実装・演習</b><p>質問入力画面を作り、後からRAG関数に接続できるようにする。</p></div><div><b>30分｜確認・記録</b><p>フロントエンドとバックエンドの役割を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-11"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-11"><span><b>成果物：</b>質問欄とAI回答が動く画面を作り、Day 12でFastAPIとRAGの出典表示へ接続する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-11"><span><b>説明：</b>フロントエンドとバックエンドの役割を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-11" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><p><b>WSLターミナルで先に実行：</b></p><pre><code>python -m pip install streamlit</code></pre><p><b>Pythonファイル：</b></p><pre><code>import streamlit as st
+st.title('TechAster AI Assistant')
+question = st.text_input('質問を入力してください')
+if st.button('送信') and question:
+    st.write('質問：', question)
+    with st.spinner('AIへ問い合わせています…'):
+        import requests
+        response = requests.post('http://localhost:11434/api/chat', json={'model':'llama3.2:3b','stream':False,'messages':[{'role':'user','content':question}]}, timeout=120)
+        response.raise_for_status()
+        st.write(response.json()['message']['content'])
+st.caption('Day 12でFastAPIとRAGへ接続します。')</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>起動方法：</b>コードを <code>ui.py</code> に保存し、WSLターミナルで <code>streamlit run ui.py</code> を実行します。表示されたLocal URLをWindowsブラウザで開きます。Ollamaを別ターミナルで起動してください。</p><p><b>完成成果物：</b>質問欄とAI回答が動く画面を作り、Day 12でFastAPIとRAGの出典表示へ接続する。</p>
+ <p><b>理解度確認：</b>フロントエンドとバックエンドの役割を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.streamlit.io/get-started" target="_blank" rel="noopener" title="新しいタブで開きます">Streamlit公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-11" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day12">
+ <div class="dayhead"><span class="daynum">DAY 12</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-12"> 講義を実施</label></div>
+ <h3>API・RAG・画面統合</h3>
+ <p><b>学習目標：</b>HTTP接続、CORS、設定、APIエラー、UI状態を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>HTTP接続、CORS、設定、APIエラー、UI状態を理解する。</p></div><div><b>90分｜実装・演習</b><p>StreamlitからFastAPIへ質問を送り、RAG結果を表示する。</p></div><div><b>30分｜確認・記録</b><p>UI・API・RAG・LLMのデータの流れを説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-12"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-12"><span><b>成果物：</b>API停止時、空入力、検索結果なしの場合の画面表示を実装する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-12"><span><b>説明：</b>UI・API・RAG・LLMのデータの流れを説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-12" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>import requests
+
+def send_question(question):
+    r = requests.post('http://127.0.0.1:8000/question', json={'text':question}, timeout=60)
+    r.raise_for_status()
+    return r.json()</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>API停止時、空入力、検索結果なしの場合の画面表示を実装する。</p>
+ <p><b>理解度確認：</b>UI・API・RAG・LLMのデータの流れを説明できる。</p>
+ <p class="resource">公式教材：<a href="https://fastapi.tiangolo.com/" target="_blank" rel="noopener" title="新しいタブで開きます">FastAPI公式チュートリアルを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-12" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day13">
+ <div class="dayhead"><span class="daynum">DAY 13</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-13"> 講義を実施</label></div>
+ <h3>テスト・品質・運用</h3>
+ <p><b>学習目標：</b>単体・結合テスト、ログ、回答評価、プロンプトインジェクション、情報管理を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>単体・結合テスト、ログ、回答評価、プロンプトインジェクション、情報管理を理解する。</p></div><div><b>90分｜実装・演習</b><p>入力検証、ログ、テストケースを追加し、異常系を検証する。</p></div><div><b>30分｜確認・記録</b><p>回答精度と検索精度を分けて評価できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-13"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-13"><span><b>成果物：</b>正解文書を用意し、検索ヒット率・根拠整合性・回答不能時の挙動を評価する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-13"><span><b>説明：</b>回答精度と検索精度を分けて評価できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-13" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>def validate_question(question):
+    if not question.strip(): raise ValueError('質問が空です')
+    if len(question) &gt; 1000: raise ValueError('質問が長すぎます')
+    return True
+
+print(validate_question('有給休暇について'))</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>正解文書を用意し、検索ヒット率・根拠整合性・回答不能時の挙動を評価する。</p>
+ <p><b>理解度確認：</b>回答精度と検索精度を分けて評価できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.pytest.org/" target="_blank" rel="noopener" title="新しいタブで開きます">pytest公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-13" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day14">
+ <div class="dayhead"><span class="daynum">DAY 14</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="C-lecture-14"> 講義を実施</label></div>
+ <h3>総合開発・公開準備</h3>
+ <p><b>学習目標：</b>統合、README、依存固定、デモ、既知制約、Git管理を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>統合、README、依存固定、デモ、既知制約、Git管理を理解する。</p></div><div><b>90分｜実装・演習</b><p>PDFアップロード・検索・回答・根拠表示を統合して動作確認する。</p></div><div><b>30分｜確認・記録</b><p>機能、構成、制約、テスト結果を第三者に説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="C-day-14"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="C-evidence-14"><span><b>成果物：</b>第三者がREADMEだけで環境構築・起動できるか確認し、GitHubに保存する。</span></label><label><input type="checkbox" class="mastery-check" data-key="C-explain-14"><span><b>説明：</b>機能、構成、制約、テスト結果を第三者に説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="C-day-14" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code># 起動例（別ターミナルを使用）
+# Terminal 1: fastapi dev app/main.py
+# Terminal 2: streamlit run app.py
+# requirements.txt と README.md に再現手順を記録する。</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>第三者がREADMEだけで環境構築・起動できるか確認し、GitHubに保存する。</p>
+ <p><b>理解度確認：</b>機能、構成、制約、テスト結果を第三者に説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.github.com/" target="_blank" rel="noopener" title="新しいタブで開きます">GitHub公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="C-note-14" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<section class="panel"><h2>コース修了判定</h2><ul><li>14日分の学習と理解度確認を実施</li><li>完成プロジェクトが起動・実演できる</li><li>README、構成図、テスト結果を作成</li><li>第三者へ10分で説明できる</li></ul><p>目安：チェック項目100%に加え、成果物レビューで合格を判断してください。</p></section>
+</main><footer>株式会社テックアスター｜TechAster AI Learning Portal</footer>
+<script src="learning.js"></script></body></html>

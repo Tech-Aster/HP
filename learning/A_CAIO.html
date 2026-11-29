@@ -1,0 +1,250 @@
+<!doctype html>
+<html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Aコース：CAIO・AIコンサルタント | TechAster AI Learning</title><link rel="stylesheet" href="learning.css"></head>
+<body data-course="A">
+<header class="academy-header"><div class="academy-header__top"><a class="academy-mark" href="index.html">TECHASTER <span>/</span> AI-FDE LEARNING LAB</a><nav class="academy-nav" aria-label="学習メニュー"><a href="index.html">学習ポータル</a><a href="dashboard.html">ダッシュボード</a><a href="environment.html">実行環境</a><a href="glossary.html">用語集</a><a href="portfolio.html">ポートフォリオ</a></nav><span class="academy-private">LEARNING ENVIRONMENT</span></div><div class="academy-header__inner"><a class="academy-back" href="index.html">← 学習ポータルへ戻る</a><p class="eyebrow">AI STRATEGY / TRACK 03</p><h1>Aコース：CAIO・AIコンサルタント</h1><p class="academy-header__lead">経営課題をAI導入戦略、投資対効果、ガバナンス、提案へ落とし込む</p><div class="academy-header__meta"><span>14 DAYS / 42 HOURS</span><span>CAIO · ROI · GOVERNANCE · ROADMAP</span></div></div></header>
+<a class="skip-link" href="#main-content">本文へスキップ</a><main id="main-content">
+<section class="panel"><p class="eyebrow">COURSE PROGRESS</p><h2>このコースの完成プロジェクト</h2><p>従業員約100名の企業を想定したAI Transformation提案書と6か月ロードマップ</p>
+<div class="progressbar"><span id="progress-fill"></span></div><p id="progress-label" class="small">習得済みDAYを読み込み中</p><p class="small">講義実施チェックと「成果物」「説明」の2項目を記録します。2項目を確認すると習得済みチェックを付けられます。</p>
+<div class="progress-actions">
+<button data-action="choose-file" title="保存先のJSONファイルを一度選ぶと、以後の変更を自動更新します">保存先ファイルを設定</button>
+<button class="secondary" data-action="save-file">進捗ファイルへ保存</button>
+<button class="secondary" data-action="export">JSONをダウンロード</button>
+<button class="secondary" data-action="import">進捗ファイルを読み込む</button>
+<button class="secondary" data-action="reset">進捗をリセット</button>
+<button class="secondary" onclick="window.print()">印刷／PDF</button>
+</div>
+<p class="progress-status" data-save-status role="status" aria-live="polite">このブラウザに進捗を自動保存しています。</p>
+<p class="small">完了チェックとメモはすぐにブラウザへ保存されます。保存先を一度設定すると、変更のたびにJSONファイルも更新されます。「進捗ファイルへ保存」は書き込み許可を再確認します。「JSONをダウンロード」はバックアップ、「進捗ファイルを読み込む」は復元、「進捗をリセット」は全コースのチェックとメモを消去します。</p>
+<input type="file" id="import-file" accept=".json,application/json" hidden>
+</section>
+
+<section class="panel" id="environment">
+<p class="eyebrow">START HERE / WINDOWS + LINUX</p>
+<h2>学習環境を整える</h2>
+<p>Windowsを使いながら、開発作業はWSL2のUbuntu内で行います。PythonやライブラリをWindows側と混ぜず、コード・仮想環境・GitをLinux側にまとめます。</p>
+<div class="environment-status"><strong>教材編集環境で確認済み</strong><span>Ubuntu 22.04 / WSL2 · Python 3.10.12 · pip 利用可能</span></div>
+<div class="note">現在確認できたPython 3.10は2026年10月にサポート終了しています。システムPythonは置き換えず、uvでサポート中のPython 3.12を追加して各コース専用の仮想環境を使います。</div>
+<div class="environment-grid">
+<div class="environment-step"><span class="environment-step__number">01 / WINDOWS EXPLORER</span><h3>WSLのフォルダを開く</h3><p>エクスプローラーのアドレス欄へ貼り付けます。</p><pre><code>\\wsl.localhost\Ubuntu-22.04\home\pan\techaster-lp</code></pre><p>これは現在の教材リポジトリの場所です。別のPCではLinuxユーザー名に合わせてください。</p></div>
+<div class="environment-step"><span class="environment-step__number">02 / WSL TERMINAL</span><h3>UbuntuとPythonを確認</h3><p>まずWindows側でWSL2ディストリビューションを確認し、その後Ubuntuターミナルへ切り替えてPythonを確認します。</p><p><b>Windows PowerShell</b></p><pre><code>wsl --list --verbose</code></pre><p>VERSION欄が <code>2</code> のUbuntu名を確認します。Ubuntuがまだ無い場合はWindows PowerShellで <code>wsl --install -d Ubuntu-22.04</code> を実行し、再起動後にUbuntuを初回起動してLinuxユーザー名とパスワードを作成します（入力中に文字が見えないのは正常です）。<p><b>Ubuntu（WSL）</b></p><pre><code>uname -a
+python3 --version
+python3 -m pip --version</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">03 / PYTHON 3.12</span><h3>uvとPythonを準備</h3><p>uvはPython本体とコースごとの仮想環境を管理します。OS標準のPythonは変更しません。curlが未導入なら、先に <code>sudo apt update</code> と <code>sudo apt install -y curl</code> を実行してください。</p><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+uv python install 3.12
+uv python list</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">04 / PROJECT + VS CODE</span><h3>WSL内に作業場所を作る</h3><p>WSLのホームディレクトリに教材用フォルダを用意し、UbuntuターミナルからVS Codeを開きます。</p><pre><code>mkdir -p ~/techaster-ai/{B_FDE,C_Engineer,A_CAIO,shared}
+cd ~/techaster-ai/B_FDE
+code .</code></pre><p>VS Code for WindowsとWSL拡張を使います。VS Code未導入の場合はWindowsにVS Codeをインストールし、WSL拡張を追加します。プロジェクトをWindows側の <code>/mnt/c</code> に置かず、<code>/home/</code> 配下で作業します。</p></div>
+</div>
+<h3>コースごとのPython環境を作る</h3>
+<p>例ではBコースのフォルダを使います。Cコースは <code>C_Engineer</code>、Aコースは <code>A_CAIO</code> に読み替えます。</p>
+<pre><code>cd ~/techaster-ai/B_FDE
+uv venv --seed --python 3.12 .venv
+source .venv/bin/activate
+python --version
+python -m pip --version
+python -m pip install --upgrade pip</code></pre>
+<p>成功するとPythonは <code>3.12.x</code> と表示されます。作業を再開するときは、WSLターミナルでコースフォルダへ移動して <code>source .venv/bin/activate</code> を実行します。パッケージは仮想環境を有効にしてから <code>python -m pip install パッケージ名</code> で追加してください。</p>
+<p class="resource">公式ガイド：<a href="https://learn.microsoft.com/windows/wsl/filesystems" target="_blank" rel="noopener" title="新しいタブで開きます">WSLファイルの扱い</a> ／ <a href="https://learn.microsoft.com/windows/wsl/tutorials/wsl-vscode" target="_blank" rel="noopener" title="新しいタブで開きます">VS CodeとWSL</a> ／ <a href="https://devguide.python.org/versions/" target="_blank" rel="noopener" title="新しいタブで開きます">Pythonのサポート状況</a> ／ <a href="https://docs.astral.sh/uv/guides/install-python/" target="_blank" rel="noopener" title="新しいタブで開きます">uvでPythonを管理する</a></p>
+<h3>ローカルLLMを使う場合</h3>
+<p>Ollamaを使うB/Cコースでは、仮想環境とは別にWSLターミナルで公式Linux手順に沿ってインストールします（インストーラー実行にはネットワークが必要です）。導入後に別のUbuntuターミナルで <code>ollama serve</code> を起動し、最初のターミナルで <code>ollama pull llama3.2:3b</code> を実行します。インストール方法とモデル要件は<a href="https://docs.ollama.com/linux" target="_blank" rel="noopener" title="新しいタブで開きます">Ollama公式Linuxガイド</a>を確認してください。モデルの実行には数GB以上の空き容量が必要です。PCのメモリやGPUに合わせてモデルを選びます。</p>
+<div class="note">演習では架空データを使ってください。顧客情報・個人情報・機密文書を、許可なく外部サービスや学習用AIへ入力しないでください。</div>
+</section>
+
+<section class="panel beginner-guide"><p class="eyebrow">HOW TO STUDY / BEGINNER GUIDE</p><h2>初めての方は、毎日この手順で進めてください</h2><p class="execution-context"><b>実行場所：</b>Windows操作は「Windows PowerShell」またはエクスプローラーと明記します。それ以外のターミナルコマンドは、Windows Terminalで開いた<b>Ubuntu（WSL）</b>へ入力します。PythonコードはVS Codeのコースフォルダ内に <code>day01.py</code>〜<code>day14.py</code> として保存し、同じUbuntuターミナルで仮想環境を有効にして <code>python dayNN.py</code> を実行します。<code>pip install</code> 等をPythonファイルへ貼り付けません。</p><ol><li>最初に「学習目標」と用語を読み、分からない言葉は<a href="glossary.html">用語集</a>で確認します。</li><li>コードに「WSLターミナルで先に実行」とある場合、そのコマンドをUbuntuターミナルへ入力します。Pythonファイルへ貼り付けません。</li><li>「Pythonファイル」とあるコードは、VS Codeで指定された名前（例：<code>day01.py</code>）に保存します。ファイル名は自由記述の場合も <code>day01.py</code> にしてください。</li><li>WSLターミナルでコースフォルダへ移動してから <code>python day01.py</code> を実行。結果が表示されたら内容を確認します。エラーは全文をコピーし、原因と対応をメモします。</li><li>コードが複数日にまたがる時は、前の日の変数が残ると想定せず、各日のコードを単独で実行できるファイルにします。</li><li>作成物を保存し、自分の言葉で説明できたら「完了」にチェックします。チェックとメモは自動保存されます。</li></ol><p class="note">Aコースはコード演習の代わりに、指定された表・図・提案書を作成します。依存パッケージのインストールとPythonコードは別々の場所に記載しています。</p><p><a href="dashboard.html">ダッシュボードで次の課題を見る →</a>　<a href="portfolio.html">最終成果物を確認する →</a></p></section>
+
+<section class="panel course-outline-intro"><h2>14日間の学習計画</h2><p>左の章立てからDayを選ぶと該当箇所へ移動します。各日の「講義を実施」チェックと習得条件（成果物・説明）のチェックが自動保存されます。2つの習得条件を満たすと「このDAYを習得済みにする」を選べます。「↗」付きの教材リンクは外部サイトを新しいタブで開きます。毎日3時間（教材60分・演習90分・振り返り30分）が目安です。</p>
+<nav><a href="#day01">Day 01</a><a href="#day02">Day 02</a><a href="#day03">Day 03</a><a href="#day04">Day 04</a><a href="#day05">Day 05</a><a href="#day06">Day 06</a><a href="#day07">Day 07</a><a href="#day08">Day 08</a><a href="#day09">Day 09</a><a href="#day10">Day 10</a><a href="#day11">Day 11</a><a href="#day12">Day 12</a><a href="#day13">Day 13</a><a href="#day14">Day 14</a></nav></section>
+
+<article class="day card" id="day01">
+ <div class="dayhead"><span class="daynum">DAY 01</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-1"> 講義を実施</label></div>
+ <h3>CAIOの役割・AI経営戦略</h3>
+ <p><b>学習目標：</b>CAIO・CIO・CTO・CDOの責任範囲、経営戦略とAI活用の接続を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>CAIO・CIO・CTO・CDOの責任範囲、経営戦略とAI活用の接続を理解する。</p></div><div><b>90分｜実装・演習</b><p>架空企業の経営目標からAI活用テーマ、優先順位、KPIを整理する。</p></div><div><b>30分｜確認・記録</b><p>CAIOが技術選定だけでなく経営価値・組織変革を担う理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-1"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-1"><span><b>成果物：</b>経営者向け1ページのAI戦略概要を作成する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-1"><span><b>説明：</b>CAIOが技術選定だけでなく経営価値・組織変革を担う理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-1" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>strategy = {'goal':'業務効率化','targets':['問い合わせ自動化','営業資料作成支援','社内情報検索'],'priority':'問い合わせ自動化'}
+for item in strategy['targets']: print(item)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>経営者向け1ページのAI戦略概要を作成する。</p>
+ <p><b>理解度確認：</b>CAIOが技術選定だけでなく経営価値・組織変革を担う理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener" title="新しいタブで開きます">NIST AIリスク管理フレームワークを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-1" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day02">
+ <div class="dayhead"><span class="daynum">DAY 02</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-2"> 講義を実施</label></div>
+ <h3>LLM比較・選定</h3>
+ <p><b>学習目標：</b>モデル性能、日本語、推論、セキュリティ、API、費用、データ保持を比較する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>モデル性能、日本語、推論、セキュリティ、API、費用、データ保持を比較する。</p></div><div><b>90分｜実装・演習</b><p>ChatGPT、Claude、Gemini、ローカルLLMをユースケース別に評価する。</p></div><div><b>30分｜確認・記録</b><p>高性能モデルが常に最適とは限らない理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-2"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-2"><span><b>成果物：</b>社内文書検索・議事録・コード支援の3用途で推奨モデルを説明する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-2"><span><b>説明：</b>高性能モデルが常に最適とは限らない理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-2" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>比較表を作る。評価軸：品質、応答速度、API、データ保護、費用、運用性。公開情報と実測値を区別する。</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>社内文書検索・議事録・コード支援の3用途で推奨モデルを説明する。</p>
+ <p><b>理解度確認：</b>高性能モデルが常に最適とは限らない理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://platform.openai.com/docs" target="_blank" rel="noopener" title="新しいタブで開きます">OpenAI API公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-2" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day03">
+ <div class="dayhead"><span class="daynum">DAY 03</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-3"> 講義を実施</label></div>
+ <h3>生成AIの業務適用</h3>
+ <p><b>学習目標：</b>適用領域、業務頻度、例外処理、人間判断、データ準備を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>適用領域、業務頻度、例外処理、人間判断、データ準備を理解する。</p></div><div><b>90分｜実装・演習</b><p>企業業務を棚卸しし、AI適用可能性と優先順位を評価する。</p></div><div><b>30分｜確認・記録</b><p>AI向き業務と人間の判断を残す業務を区別できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-3"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-3"><span><b>成果物：</b>頻度・工数・リスク・データ可用性を加えた業務候補表を作る。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-3"><span><b>説明：</b>AI向き業務と人間の判断を残す業務を区別できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-3" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>operations = [{'name':'社内問い合わせ','frequency':100},{'name':'営業資料作成','frequency':40},{'name':'請求書確認','frequency':60}]
+for op in operations: print(op['name'], op['frequency'], '件/月')</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>頻度・工数・リスク・データ可用性を加えた業務候補表を作る。</p>
+ <p><b>理解度確認：</b>AI向き業務と人間の判断を残す業務を区別できる。</p>
+ <p class="resource">公式教材：<a href="https://www.meti.go.jp/" target="_blank" rel="noopener" title="新しいタブで開きます">経済産業省の資料を新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-3" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day04">
+ <div class="dayhead"><span class="daynum">DAY 04</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-4"> 講義を実施</label></div>
+ <h3>プロンプト設計</h3>
+ <p><b>学習目標：</b>役割、目的、制約、入力、出力形式、評価、プロンプトインジェクションを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>役割、目的、制約、入力、出力形式、評価、プロンプトインジェクションを理解する。</p></div><div><b>90分｜実装・演習</b><p>業務分析・議事録・提案書作成用プロンプトを設計する。</p></div><div><b>30分｜確認・記録</b><p>再現性のあるプロンプトと、検証が必要な出力の違いを説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-4"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-4"><span><b>成果物：</b>同じ課題で曖昧な指示と構造化指示を比較する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-4"><span><b>説明：</b>再現性のあるプロンプトと、検証が必要な出力の違いを説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-4" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>prompt = '''あなたはIT導入コンサルタントです。\n課題：{business_problem}\n次の順で回答：現状分析、AI適用案、導入方法、リスク、期待効果。事実と仮説を区別してください。''' 
+print(prompt.format(business_problem='社内問い合わせに時間がかかる'))</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>同じ課題で曖昧な指示と構造化指示を比較する。</p>
+ <p><b>理解度確認：</b>再現性のあるプロンプトと、検証が必要な出力の違いを説明できる。</p>
+ <p class="resource">公式教材：<a href="https://platform.openai.com/docs/guides/prompt-engineering" target="_blank" rel="noopener" title="新しいタブで開きます">OpenAI API公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-4" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day05">
+ <div class="dayhead"><span class="daynum">DAY 05</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-5"> 講義を実施</label></div>
+ <h3>業務分析・BPR</h3>
+ <p><b>学習目標：</b>As-Is、To-Be、業務フロー、ボトルネック、BPR、KPIを理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>As-Is、To-Be、業務フロー、ボトルネック、BPR、KPIを理解する。</p></div><div><b>90分｜実装・演習</b><p>問い合わせ業務の現状とAI導入後を図式化する。</p></div><div><b>30分｜確認・記録</b><p>AI導入前に業務プロセスを見直す必要性を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-5"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-5"><span><b>成果物：</b>現状工数・件数・待ち時間を仮定し、改善対象と測定方法を定義する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-5"><span><b>説明：</b>AI導入前に業務プロセスを見直す必要性を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-5" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code># As-Is: 社員→担当者へメール→資料検索→回答
+# To-Be: 社員→AI検索・回答→根拠確認→必要時に担当者へ引継ぎ
+# 例外時のエスカレーション条件も定義する。</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>現状工数・件数・待ち時間を仮定し、改善対象と測定方法を定義する。</p>
+ <p><b>理解度確認：</b>AI導入前に業務プロセスを見直す必要性を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.meti.go.jp/" target="_blank" rel="noopener" title="新しいタブで開きます">経済産業省の資料を新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-5" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day06">
+ <div class="dayhead"><span class="daynum">DAY 06</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-6"> 講義を実施</label></div>
+ <h3>RAG導入コンサルティング</h3>
+ <p><b>学習目標：</b>文書品質、更新頻度、権限、出典、検索評価、データ分類を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>文書品質、更新頻度、権限、出典、検索評価、データ分類を理解する。</p></div><div><b>90分｜実装・演習</b><p>顧客向けRAG要件定義書を作成する。</p></div><div><b>30分｜確認・記録</b><p>RAGで解決できない問題や導入前提を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-6"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-6"><span><b>成果物：</b>対象文書、利用者、権限、更新、回答品質、運用責任を定義する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-6"><span><b>説明：</b>RAGで解決できない問題や導入前提を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-6" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>requirements = {'source':'社内PDF','access':'部門別権限','citation':'出典表示','update':'定期再登録','privacy':'機密情報の分類'}
+for k,v in requirements.items(): print(k, v)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>対象文書、利用者、権限、更新、回答品質、運用責任を定義する。</p>
+ <p><b>理解度確認：</b>RAGで解決できない問題や導入前提を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.trychroma.com/" target="_blank" rel="noopener" title="新しいタブで開きます">Chroma公式ドキュメントを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-6" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day07">
+ <div class="dayhead"><span class="daynum">DAY 07</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-7"> 講義を実施</label></div>
+ <h3>AI Agent導入コンサルティング</h3>
+ <p><b>学習目標：</b>Agentと固定ワークフローの違い、Tool権限、Human-in-the-loop、監査を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Agentと固定ワークフローの違い、Tool権限、Human-in-the-loop、監査を理解する。</p></div><div><b>90分｜実装・演習</b><p>営業支援Agentの業務シナリオと承認ポイントを設計する。</p></div><div><b>30分｜確認・記録</b><p>自律実行の範囲と人間承認を設計できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-7"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-7"><span><b>成果物：</b>自動化可能・要承認・禁止操作の一覧を作る。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-7"><span><b>説明：</b>自律実行の範囲と人間承認を設計できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-7" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code># 営業依頼→案件情報取得→提案書ドラフト→人間レビュー→承認後送付
+# メール送信・データ更新は承認後のみ実行する。</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>自動化可能・要承認・禁止操作の一覧を作る。</p>
+ <p><b>理解度確認：</b>自律実行の範囲と人間承認を設計できる。</p>
+ <p class="resource">公式教材：<a href="https://docs.langchain.com/oss/python/langchain/agents" target="_blank" rel="noopener" title="新しいタブで開きます">LangChain公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-7" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day08">
+ <div class="dayhead"><span class="daynum">DAY 08</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-8"> 講義を実施</label></div>
+ <h3>PoC企画・評価</h3>
+ <p><b>学習目標：</b>仮説、対象範囲、成功基準、サンプル、評価者、終了条件を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>仮説、対象範囲、成功基準、サンプル、評価者、終了条件を理解する。</p></div><div><b>90分｜実装・演習</b><p>RAG導入PoCの計画と評価シートを作る。</p></div><div><b>30分｜確認・記録</b><p>PoCの成功条件を定量化し、仮目標と実測値を区別できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-8"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-8"><span><b>成果物：</b>評価データ、正解例、測定方法、未達時の判断を定義する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-8"><span><b>説明：</b>PoCの成功条件を定量化し、仮目標と実測値を区別できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-8" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>targets = {'answer_accuracy':'85%以上（仮目標）','response_time':'10秒以内（仮目標）','citation_rate':'95%以上（仮目標）'}
+for k,v in targets.items(): print(k, v)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>評価データ、正解例、測定方法、未達時の判断を定義する。</p>
+ <p><b>理解度確認：</b>PoCの成功条件を定量化し、仮目標と実測値を区別できる。</p>
+ <p class="resource">公式教材：<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener" title="新しいタブで開きます">NIST AIリスク管理フレームワークを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-8" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day09">
+ <div class="dayhead"><span class="daynum">DAY 09</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-9"> 講義を実施</label></div>
+ <h3>ROI・TCO・投資対効果</h3>
+ <p><b>学習目標：</b>初期費用、月額費用、運用費、人件費相当削減、回収期間を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>初期費用、月額費用、運用費、人件費相当削減、回収期間を理解する。</p></div><div><b>90分｜実装・演習</b><p>問い合わせ業務の削減効果をPythonで試算する。</p></div><div><b>30分｜確認・記録</b><p>削減時間と実際の利益増加を混同せず説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-9"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-9"><span><b>成果物：</b>ライセンス・開発・保守・教育費を加え、複数シナリオで試算する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-9"><span><b>説明：</b>削減時間と実際の利益増加を混同せず説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-9" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>employees = 20
+minutes_saved = 30
+working_days = 20
+hourly_cost = 2500
+monthly_saving = employees * minutes_saved / 60 * working_days * hourly_cost
+print(f'月間削減効果：{monthly_saving:,.0f}円')</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>ライセンス・開発・保守・教育費を加え、複数シナリオで試算する。</p>
+ <p><b>理解度確認：</b>削減時間と実際の利益増加を混同せず説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.meti.go.jp/" target="_blank" rel="noopener" title="新しいタブで開きます">経済産業省の資料を新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-9" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day10">
+ <div class="dayhead"><span class="daynum">DAY 10</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-10"> 講義を実施</label></div>
+ <h3>AIガバナンス・セキュリティ</h3>
+ <p><b>学習目標：</b>個人情報、機密情報、著作権、誤回答、アクセス制御、利用規程を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>個人情報、機密情報、著作権、誤回答、アクセス制御、利用規程を理解する。</p></div><div><b>90分｜実装・演習</b><p>社内AI利用ガイドラインとリスク台帳を作る。</p></div><div><b>30分｜確認・記録</b><p>簡易キーワード判定だけでは十分な情報保護にならない理由を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-10"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-10"><span><b>成果物：</b>入力制限、承認、ログ、データ保持、インシデント対応を定義する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-10"><span><b>説明：</b>簡易キーワード判定だけでは十分な情報保護にならない理由を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-10" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>prohibited = ['password','personal_number','credit_card']
+def check_input(text):
+    return '入力停止' if any(x in text.lower() for x in prohibited) else '要確認'
+print(check_input('password is example'))</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>入力制限、承認、ログ、データ保持、インシデント対応を定義する。</p>
+ <p><b>理解度確認：</b>簡易キーワード判定だけでは十分な情報保護にならない理由を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.ppc.go.jp/" target="_blank" rel="noopener" title="新しいタブで開きます">個人情報保護委員会の資料を新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-10" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day11">
+ <div class="dayhead"><span class="daynum">DAY 11</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-11"> 講義を実施</label></div>
+ <h3>AWS・Azure導入設計</h3>
+ <p><b>学習目標：</b>Bedrock・Azure AI、ID管理、ネットワーク、データ保管、監視、費用を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>Bedrock・Azure AI、ID管理、ネットワーク、データ保管、監視、費用を理解する。</p></div><div><b>90分｜実装・演習</b><p>顧客の既存環境・ID基盤・データ所在・運用体制から構成案を比較する。</p></div><div><b>30分｜確認・記録</b><p>クラウド選定を顧客要件とリスクに結びつけて説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-11"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-11"><span><b>成果物：</b>選定理由、代替案、費用見積もりの前提を文書化する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-11"><span><b>説明：</b>クラウド選定を顧客要件とリスクに結びつけて説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-11" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>コード実装は不要。AWS/Azureの構成図に、利用者、認証、アプリ、モデル、検索DB、ログ、保管先を描く。</code></pre>
+ <p><b>手順：</b>Cloudアカウントや資源は作成せず、顧客の既存環境、データ分類、認証、リージョン、利用量と予算を調査項目として整理します。公式資料からAWS BedrockとAzureの責務・接続関係を確認し、構成図を作成。<a href="templates/cloud-cost-worksheet.md">費用ワークシート</a>へ使用量・単価の参照先・監視・停止方法を記入し、不明な条件は顧客への質問にします。</p>
+ <p><b>完成成果物：</b>選定理由、代替案、費用見積もりの前提を文書化する。</p>
+ <p><b>理解度確認：</b>クラウド選定を顧客要件とリスクに結びつけて説明できる。</p>
+ <p class="resource">公式教材：<a href="https://learn.microsoft.com/azure/ai-services/" target="_blank" rel="noopener" title="新しいタブで開きます">Microsoft Azure AI公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-11" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day12">
+ <div class="dayhead"><span class="daynum">DAY 12</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-12"> 講義を実施</label></div>
+ <h3>AI導入PMO・ベンダー管理</h3>
+ <p><b>学習目標：</b>WBS、品質、変更、課題、リスク、委託先管理、受入基準を理解する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>WBS、品質、変更、課題、リスク、委託先管理、受入基準を理解する。</p></div><div><b>90分｜実装・演習</b><p>AI開発案件のPMO計画・役割分担・リスク管理表を作る。</p></div><div><b>30分｜確認・記録</b><p>AI特有の品質評価と一般的なシステム開発管理を区別できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-12"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-12"><span><b>成果物：</b>開発パートナーとの責任分界、成果物、検収、知財、保守条件を整理する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-12"><span><b>説明：</b>AI特有の品質評価と一般的なシステム開発管理を区別できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-12" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>phases = ['現状調査','要件定義','PoC','開発','テスト','本番導入']
+for phase in phases: print('工程:', phase)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>開発パートナーとの責任分界、成果物、検収、知財、保守条件を整理する。</p>
+ <p><b>理解度確認：</b>AI特有の品質評価と一般的なシステム開発管理を区別できる。</p>
+ <p class="resource">公式教材：<a href="https://www.pmi.org/" target="_blank" rel="noopener" title="新しいタブで開きます">PMI公式ガイドを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-12" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day13">
+ <div class="dayhead"><span class="daynum">DAY 13</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-13"> 講義を実施</label></div>
+ <h3>顧客向けAI提案書</h3>
+ <p><b>学習目標：</b>経営課題、導入目的、対象業務、構成、PoC、費用、リスク、体制を構成する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>経営課題、導入目的、対象業務、構成、PoC、費用、リスク、体制を構成する。</p></div><div><b>90分｜実装・演習</b><p>10章構成の提案書を作成し、技術用語を経営メリットに翻訳する。</p></div><div><b>30分｜確認・記録</b><p>技術説明だけでなく事業価値を説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-13"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-13"><span><b>成果物：</b>提案書を第三者に読んでもらい、目的・費用・成果・リスクが伝わるか確認する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-13"><span><b>説明：</b>技術説明だけでなく事業価値を説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-13" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code>sections = ['現状と課題','導入目的','対象業務','AI構成','PoC計画','スケジュール','費用・ROI','セキュリティ','体制・役割','期待効果']
+for i, s in enumerate(sections, 1): print(i, s)</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>提案書を第三者に読んでもらい、目的・費用・成果・リスクが伝わるか確認する。</p>
+ <p><b>理解度確認：</b>技術説明だけでなく事業価値を説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.meti.go.jp/" target="_blank" rel="noopener" title="新しいタブで開きます">経済産業省の資料を新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-13" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<article class="day card" id="day14">
+ <div class="dayhead"><span class="daynum">DAY 14</span><label class="done lecture-done"><input type="checkbox" class="lecture-check" data-key="A-lecture-14"> 講義を実施</label></div>
+ <h3>総合演習：AI Transformation Plan</h3>
+ <p><b>学習目標：</b>経営者向け提案、ロードマップ、KPI、ROI、ガバナンスを統合する。</p>
+ <div class="timegrid"><div><b>60分｜教材・理解</b><p>経営者向け提案、ロードマップ、KPI、ROI、ガバナンスを統合する。</p></div><div><b>90分｜実装・演習</b><p>従業員約100名の架空企業向けに6か月AI導入計画を完成する。</p></div><div><b>30分｜確認・記録</b><p>前提・仮説・実測値を区別し、導入判断と次のアクションを説明できる。</p></div></div>
+ <section class="mastery-checklist" data-mastery-day="A-day-14"><h4>習得チェック｜何ができれば完了か</h4><label><input type="checkbox" class="mastery-check" data-key="A-evidence-14"><span><b>成果物：</b>提案書・ROI試算・ロードマップを提出し、想定質問への回答を練習する。</span></label><label><input type="checkbox" class="mastery-check" data-key="A-explain-14"><span><b>説明：</b>前提・仮説・実測値を区別し、導入判断と次のアクションを説明できる。</span></label><div class="mastery-checklist__footer"><span data-mastery-state>0/2 項目を確認</span><label class="done"><input type="checkbox" class="progress-check" data-key="A-day-14" disabled> このDAYを習得済みにする</label></div></section><h4>演習コード・実行例</h4><pre><code># 最終提出物：AI戦略、業務分析、LLM選定、RAG/Agent構想、PoC、ROI、ガバナンス、ロードマップ
+# 10分の経営者向けプレゼンを実施する。</code></pre>
+ <p><b>実行方法：</b> 各日の演習コードまたは成果物を指示に従って作成します。Pythonを実行する場合は、WSLの仮想環境を有効化して <code>python ファイル名.py</code> を使用します。依存ライブラリは同じ仮想環境で <code>python -m pip install パッケージ名</code> により追加します。</p>
+ <p><b>完成成果物：</b>提案書・ROI試算・ロードマップを提出し、想定質問への回答を練習する。</p>
+ <p><b>理解度確認：</b>前提・仮説・実測値を区別し、導入判断と次のアクションを説明できる。</p>
+ <p class="resource">公式教材：<a href="https://www.nist.gov/itl/ai-risk-management-framework" target="_blank" rel="noopener" title="新しいタブで開きます">NIST AIリスク管理フレームワークを新しいタブで開く ↗</a></p>
+ <label class="noteslabel">学習メモ・つまずいた点<textarea class="day-note" data-note="A-note-14" placeholder="学んだこと、エラー、次回やることを記録"></textarea></label>
+</article>
+<section class="panel"><h2>コース修了判定</h2><ul><li>14日分の学習と理解度確認を実施</li><li>完成プロジェクトが起動・実演できる</li><li>README、構成図、テスト結果を作成</li><li>第三者へ10分で説明できる</li></ul><p>目安：チェック項目100%に加え、成果物レビューで合格を判断してください。</p></section>
+</main><footer>株式会社テックアスター｜TechAster AI Learning Portal</footer>
+<script src="learning.js"></script></body></html>

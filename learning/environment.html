@@ -1,0 +1,33 @@
+<!doctype html><html lang="ja"><head><meta charset="utf-8"><meta name="robots" content="noindex,nofollow,noarchive"><meta name="viewport" content="width=device-width,initial-scale=1"><title>WSL・Python実行環境 | TechAster Learning</title><link rel="stylesheet" href="learning.css"></head><body data-course="ENVIRONMENT"><header class="academy-header"><div class="academy-header__top"><a class="academy-mark" href="index.html">TECHASTER <span>/</span> AI-FDE LEARNING LAB</a><nav class="academy-nav" aria-label="学習メニュー"><a href="dashboard.html">ダッシュボード</a><a href="environment.html" aria-current="page">実行環境</a><a href="glossary.html">用語集</a><a href="portfolio.html">ポートフォリオ</a></nav><span class="academy-private">LEARNING ENVIRONMENT</span></div><div class="academy-header__inner"><a class="academy-back" href="dashboard.html">← ダッシュボードへ戻る</a><p class="eyebrow">WINDOWS + WSL2 / PYTHON 3.12</p><h1>コマンドの実行場所を、最初に確認する。</h1><p class="academy-header__lead">Windows PowerShell、Ubuntu（WSL）、VS Codeの使い分けと、今回確認したWSL空き容量を説明します。</p></div></header><main><section class="panel"><p class="eyebrow">WHICH WINDOW / WHICH COMMAND</p><h2>WindowsとUbuntu（WSL）の使い分け</h2><div class="environment-grid"><div class="environment-step"><span class="environment-step__number">WINDOWS</span><h3>PowerShellで実行</h3><p>WSLの一覧・起動・状態確認などWindowsを操作するコマンドです。</p><pre><code>wsl --list --verbose</code></pre></div><div class="environment-step"><span class="environment-step__number">UBUNTU (WSL)</span><h3>Linux作業とPython</h3><p>Python、uv、pip、git、Ollama、各Dayの依存パッケージはUbuntuターミナルで実行します。</p><pre><code>cd ~/techaster-ai/A_CAIO\nsource .venv/bin/activate\npython --version</code></pre></div><div class="environment-step"><span class="environment-step__number">VS CODE</span><h3>コードを編集</h3><p>Ubuntuターミナルから <code>code .</code> を実行し、WSL接続されたVS CodeでPythonファイルを編集します。</p></div><div class="environment-step"><span class="environment-step__number">WINDOWS EXPLORER</span><h3>ファイルを見る</h3><p>WSL内のファイルをエクスプローラーで開く場合は <code>\\wsl.localhost\Ubuntu-22.04\home\pan\techaster-lp</code> を使います。Pythonの実行やライブラリ導入はUbuntu側です。</p></div></div><div class="note"><b>新しいUbuntuターミナルを開いたとき：</b>必ずコースの作業フォルダへ <code>cd</code> し、<code>source .venv/bin/activate</code> を実行してからPythonコマンドを使います。</div></section>
+<p class="eyebrow">START HERE / WINDOWS + LINUX</p>
+<h2>学習環境を整える</h2>
+<p>Windowsはターミナルを開く入口とファイル閲覧に使い、Linuxコマンド・Python・パッケージの導入はUbuntu（WSL）側で実行します。コードと仮想環境はWSLの <code>/home/</code> に置きます。</p><div class="environment-status disk-status"><strong>今回確認したWSL容量（2026-11-30）</strong><span>Filesystem 1,007 GiB · 使用 21 GiB · 空き 936 GiB · 使用率 3%</span></div><p><b>自分のPCで再確認：</b>Windows TerminalからUbuntu（WSL）を開き、次を入力します。<code>df</code> はWSLコマンドなのでWindows PowerShellでは実行しません。</p><pre><code>df -h /\ndf -h ~</code></pre><p class="small">出力の <code>Avail</code> 列が空き容量です。1つ目はWSLファイルシステム、2つ目はホームフォルダのある領域を表示します。</p>
+<div class="environment-status"><strong>教材編集環境で確認済み</strong><span>Ubuntu 22.04 / WSL2 · Python 3.10.12 · pip 利用可能</span></div>
+<div class="note">現在確認できたPython 3.10は2026年10月にサポート終了しています。システムPythonは置き換えず、uvでサポート中のPython 3.12を追加して各コース専用の仮想環境を使います。</div>
+<div class="environment-grid">
+<div class="environment-step"><span class="environment-step__number">01 / WINDOWS EXPLORER</span><h3>WSLのフォルダを開く</h3><p>エクスプローラーのアドレス欄へ貼り付けます。</p><pre><code>\\wsl.localhost\Ubuntu-22.04\home\pan\techaster-lp</code></pre><p>これは現在の教材リポジトリの場所です。別のPCではLinuxユーザー名に合わせてください。</p></div>
+<div class="environment-step"><span class="environment-step__number">02 / WSL TERMINAL</span><h3>UbuntuとPythonを確認</h3><p>まずWindows側でWSL2ディストリビューションを確認し、その後Ubuntuターミナルへ切り替えてPythonを確認します。</p><p><b>Windows PowerShell</b></p><pre><code>wsl --list --verbose</code></pre><p>VERSION欄が <code>2</code> のUbuntu名を確認します。Ubuntuがまだ無い場合はWindows PowerShellで <code>wsl --install -d Ubuntu-22.04</code> を実行し、再起動後にUbuntuを初回起動してLinuxユーザー名とパスワードを作成します（入力中に文字が見えないのは正常です）。<p><b>Ubuntu（WSL）</b></p><pre><code>uname -a
+python3 --version
+python3 -m pip --version</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">03 / PYTHON 3.12</span><h3>uvとPythonを準備</h3><p>uvはPython本体とコースごとの仮想環境を管理します。OS標準のPythonは変更しません。curlが未導入なら、先に <code>sudo apt update</code> と <code>sudo apt install -y curl</code> を実行してください。</p><pre><code>curl -LsSf https://astral.sh/uv/install.sh | sh
+source "$HOME/.local/bin/env"
+uv python install 3.12
+uv python list</code></pre></div>
+<div class="environment-step"><span class="environment-step__number">04 / PROJECT + VS CODE</span><h3>WSL内に作業場所を作る</h3><p>WSLのホームディレクトリに教材用フォルダを用意し、UbuntuターミナルからVS Codeを開きます。</p><pre><code>mkdir -p ~/techaster-ai/{B_FDE,C_Engineer,A_CAIO,shared}
+cd ~/techaster-ai/B_FDE
+code .</code></pre><p>VS Code for WindowsとWSL拡張を使います。VS Code未導入の場合はWindowsにVS Codeをインストールし、WSL拡張を追加します。プロジェクトをWindows側の <code>/mnt/c</code> に置かず、<code>/home/</code> 配下で作業します。</p></div>
+</div>
+<h3>コースごとのPython環境を作る</h3>
+<p>例ではBコースのフォルダを使います。Cコースは <code>C_Engineer</code>、Aコースは <code>A_CAIO</code> に読み替えます。</p>
+<pre><code>cd ~/techaster-ai/B_FDE
+uv venv --seed --python 3.12 .venv
+source .venv/bin/activate
+python --version
+python -m pip --version
+python -m pip install --upgrade pip</code></pre>
+<p>成功するとPythonは <code>3.12.x</code> と表示されます。作業を再開するときは、WSLターミナルでコースフォルダへ移動して <code>source .venv/bin/activate</code> を実行します。パッケージは仮想環境を有効にしてから <code>python -m pip install パッケージ名</code> で追加してください。</p>
+<p class="resource">公式ガイド：<a href="https://learn.microsoft.com/windows/wsl/filesystems" target="_blank" rel="noopener" title="新しいタブで開きます">WSLファイルの扱い</a> ／ <a href="https://learn.microsoft.com/windows/wsl/tutorials/wsl-vscode" target="_blank" rel="noopener" title="新しいタブで開きます">VS CodeとWSL</a> ／ <a href="https://devguide.python.org/versions/" target="_blank" rel="noopener" title="新しいタブで開きます">Pythonのサポート状況</a> ／ <a href="https://docs.astral.sh/uv/guides/install-python/" target="_blank" rel="noopener" title="新しいタブで開きます">uvでPythonを管理する</a></p>
+<h3>ローカルLLMを使う場合</h3>
+<p>Ollamaを使うB/Cコースでは、仮想環境とは別にWSLターミナルで公式Linux手順に沿ってインストールします（インストーラー実行にはネットワークが必要です）。導入後に別のUbuntuターミナルで <code>ollama serve</code> を起動し、最初のターミナルで <code>ollama pull llama3.2:3b</code> を実行します。インストール方法とモデル要件は<a href="https://docs.ollama.com/linux" target="_blank" rel="noopener" title="新しいタブで開きます">Ollama公式Linuxガイド</a>を確認してください。モデルの実行には数GB以上の空き容量が必要です。PCのメモリやGPUに合わせてモデルを選びます。</p>
+<div class="note">演習では架空データを使ってください。顧客情報・個人情報・機密文書を、許可なく外部サービスや学習用AIへ入力しないでください。</div>
+</main><footer>株式会社テックアスター｜TechAster AI Learning Portal</footer></body></html>
