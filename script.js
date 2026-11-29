@@ -42,16 +42,30 @@ function initHeroStars() {
     const starCount = 36;
     const stars = [];
     const connections = [];
+    const pointer = { x: 0.5, y: 0.5 };
+    const hero = sky.closest('.hero-section');
+    if (hero) {
+        hero.addEventListener('pointermove', event => {
+            const bounds = hero.getBoundingClientRect();
+            pointer.x = Math.min(1, Math.max(0, (event.clientX - bounds.left) / bounds.width));
+            pointer.y = Math.min(1, Math.max(0, (event.clientY - bounds.top) / bounds.height));
+        }, { passive: true });
+        hero.addEventListener('pointerleave', () => {
+            pointer.x = 0.5;
+            pointer.y = 0.5;
+        }, { passive: true });
+    }
     const headerHeight = document.querySelector('.header')?.getBoundingClientRect().height || 100;
     const minStarY = Math.min(42, Math.max(14, ((headerHeight + 20) / sky.clientHeight) * 100));
     for (let i = 0; i < starCount; i++) {
         const star = document.createElement('span');
         const shape = shapes[Math.floor(Math.random() * shapes.length)];
         const color = colors[Math.floor(Math.random() * colors.length)];
-        const radius = randomBetween(2.4, 4.2);
+        const depth = Math.random();
+        const radius = randomBetween(1.6, 2.7) + depth * 2.2;
         const x = randomBetween(2, 98);
         const y = randomBetween(minStarY, 98);
-        star.className = 'hero-sky__star';
+        star.className = `hero-sky__star ${depth < 0.34 ? 'hero-sky__star--far' : depth > 0.7 ? 'hero-sky__star--near' : 'hero-sky__star--mid'}`;
         star.style.setProperty('--star-x', `${x}%`);
         star.style.setProperty('--star-y', `${y}%`);
         star.style.setProperty('--star-size-x', `${(radius * 2 * shape.scaleX).toFixed(2)}px`);
@@ -59,10 +73,11 @@ function initHeroStars() {
         star.style.setProperty('--star-shape', createStarShape(shape));
         star.style.setProperty('--star-color', color.fill);
         star.style.setProperty('--star-glow-color', color.glow);
-        star.style.filter = `drop-shadow(0 0 4px ${color.glow})`;
+        star.style.filter = `${depth < 0.34 ? 'blur(.35px) ' : ''}drop-shadow(0 0 ${2 + depth * 4}px ${color.glow})`;
         stars.push({
             x,
             y,
+            depth,
             element: star,
             phase: randomBetween(0, Math.PI * 2),
             speed: randomBetween(0.65, 1.2),
@@ -84,12 +99,13 @@ function initHeroStars() {
         line.setAttribute('x2', to.x.toFixed(2));
         line.setAttribute('y2', to.y.toFixed(2));
         line.setAttribute('stroke', color.fill);
-        line.setAttribute('stroke-width', '.375');
+        const depth = (from.depth + to.depth) / 2;
+        line.setAttribute('stroke-width', (0.2 + depth * 0.3).toFixed(2));
         line.setAttribute('vector-effect', 'non-scaling-stroke');
         line.setAttribute('class', 'hero-sky__connection');
         line.style.filter = `drop-shadow(0 0 1px ${color.glow})`;
         line.style.opacity = '0';
-        const connection = { from, to, element: line };
+        const connection = { from, to, depth, element: line };
         connections.push(connection);
         connectionLayer.appendChild(line);
     };
@@ -99,20 +115,33 @@ function initHeroStars() {
     }
 
     if (window.matchMedia('(prefers-reduced-motion: reduce)').matches) {
-        stars.forEach(star => { star.element.style.opacity = '0.8'; });
-        connections.forEach(connection => { connection.element.style.opacity = '0.28'; });
+        stars.forEach(star => { star.element.style.opacity = (0.28 + star.depth * 0.52).toFixed(3); });
+        connections.forEach(connection => { connection.element.style.opacity = (0.12 + connection.depth * 0.2).toFixed(3); });
         return;
     }
 
     const animate = timestamp => {
         const elapsed = timestamp / 1000;
+        const width = sky.clientWidth || 1;
+        const height = sky.clientHeight || 1;
         stars.forEach(star => {
             const wave = (Math.sin(elapsed * star.speed + star.phase) + 1) / 2;
-            star.opacity = Math.max(0, (wave - 0.12) / 0.88);
+            star.opacity = Math.max(0, (wave - 0.12) / 0.88) * (0.28 + star.depth * 0.72);
             star.element.style.opacity = star.opacity.toFixed(3);
+            const offsetX = (pointer.x - 0.5) * star.depth * 4.8;
+            const offsetY = (pointer.y - 0.5) * star.depth * 4.8;
+            star.element.style.transform = `translate(calc(-50% + ${((offsetX / 100) * width).toFixed(2)}px), calc(-50% + ${((offsetY / 100) * height).toFixed(2)}px)) scale(${(0.42 + star.depth * 1.05).toFixed(2)})`;
         });
         connections.forEach(connection => {
-            connection.element.style.opacity = (Math.min(connection.from.opacity, connection.to.opacity) * 0.45).toFixed(3);
+            const fromX = connection.from.x + (pointer.x - 0.5) * connection.from.depth * 4.8;
+            const fromY = connection.from.y + (pointer.y - 0.5) * connection.from.depth * 4.8;
+            const toX = connection.to.x + (pointer.x - 0.5) * connection.to.depth * 4.8;
+            const toY = connection.to.y + (pointer.y - 0.5) * connection.to.depth * 4.8;
+            connection.element.setAttribute('x1', fromX.toFixed(2));
+            connection.element.setAttribute('y1', fromY.toFixed(2));
+            connection.element.setAttribute('x2', toX.toFixed(2));
+            connection.element.setAttribute('y2', toY.toFixed(2));
+            connection.element.style.opacity = (Math.min(connection.from.opacity, connection.to.opacity) * (0.2 + connection.depth * 0.25)).toFixed(3);
         });
         requestAnimationFrame(animate);
     };

@@ -564,6 +564,7 @@ address {
     align-items: center;
     padding: 100px 0 var(--sp-20);
     overflow: hidden;
+    perspective: 900px;
 }
 
 .hero-section::before {
@@ -609,6 +610,10 @@ address {
     will-change: opacity;
 }
 
+.hero-sky__star--far { z-index: 0; filter: blur(.35px); }
+.hero-sky__star--mid { z-index: 1; }
+.hero-sky__star--near { z-index: 2; }
+
 .hero-sky__connection { pointer-events: none; }
 
 .hero-sky__star--four-point {
@@ -640,6 +645,8 @@ address {
     align-items: center;
     position: relative;
     z-index: 1;
+    transform: translateZ(0);
+    transform-style: preserve-3d;
 }
 
 .hero-section__overline {
@@ -708,6 +715,7 @@ address {
     width: 100%;
     height: 4px;
     background: var(--color-strike);
+    box-shadow: 0 5px 16px rgba(255, 54, 72, .48);
 }
 
 .hero-section__subtitle {
@@ -2266,6 +2274,10 @@ a.contact-info-item__value:hover {
     line-height: 1.12;
     white-space: normal;
     letter-spacing: -.055em;
+    position: relative;
+    transform: translateZ(100px) scale(1.035);
+    transform-origin: left center;
+    text-shadow: 0 2px 0 rgba(255, 255, 255, .1), 0 18px 38px rgba(0, 0, 0, .82), 0 0 34px rgba(255, 255, 255, .1);
 }
 
 .hero-section__title .title-line {
