@@ -1473,7 +1473,6 @@ a.contact-info-item__value:hover {
         font-size: clamp(1.125rem, 5vw, 1.75rem);
     }
 
-    .representative-greeting-section,
     .representative-about-section,
     .representative-company-section {
         padding: var(--sp-16) 0;
@@ -2036,15 +2035,9 @@ a.contact-info-item__value:hover {
     white-space: nowrap;
 }
 
-.representative-greeting-section,
 .representative-about-section,
 .representative-company-section {
     padding: var(--sp-24) 0;
-}
-
-.representative-greeting-section {
-    background: var(--color-white);
-    padding: var(--sp-12) 0 0;
 }
 
 .representative-company-section {
@@ -2056,26 +2049,31 @@ a.contact-info-item__value:hover {
     background: var(--color-black);
 }
 
-.representative-greeting {
+.representative-company__row {
     display: grid;
     grid-template-columns: 240px minmax(0, 1fr);
+    align-items: start;
     gap: var(--sp-16);
-    padding: var(--sp-6) 0;
-    border-top: 2px solid var(--color-black);
-    border-bottom: 0;
+    --representative-rule-offset: 76px;
 }
 
-.representative-greeting__lead .section-overline,
+.representative-profile-row {
+    margin-top: var(--sp-16);
+}
+
+.representative-greeting__heading .section-overline,
 .representative-company__heading .section-overline {
     margin-bottom: var(--sp-3);
     font-size: 12.375px;
 }
 
-.representative-greeting__lead .section-title,
+.representative-greeting__heading .section-title,
 .representative-company__heading .section-title {
     display: block;
-    padding-bottom: .5rem;
-    border-bottom: 2px solid var(--color-strike);
+    width: fit-content;
+    max-width: 100%;
+    padding-bottom: .625rem;
+    border-bottom: 1px solid rgba(239, 68, 68, 0.55);
     margin-bottom: 0;
     font-size: clamp(1.3125rem, 3vw, 1.875rem);
 }
@@ -2092,8 +2090,17 @@ a.contact-info-item__value:hover {
 }
 
 .representative-greeting__copy {
-    padding-top: clamp(4.5rem, 6vw, 5rem);
+    box-sizing: border-box;
+    margin-top: var(--representative-rule-offset);
+    padding: var(--sp-5) 0 0;
+    width: 100%;
+    min-width: 0;
+    border-top: 2px solid var(--color-black);
     font-size: 0.8125rem;
+}
+
+.representative-company .company-list {
+    margin-top: var(--representative-rule-offset);
 }
 
 .representative-greeting__copy p+p,
@@ -2146,12 +2153,22 @@ a.contact-info-item__value:hover {
     gap: var(--sp-16);
 }
 
+.representative-greeting__heading,
 .representative-company__heading {
+    position: relative;
+    height: var(--representative-rule-offset);
     margin-bottom: 0;
 }
 
-.representative-company .company-list {
-    margin-top: clamp(4.5rem, 6vw, 5rem);
+.representative-greeting__heading .section-title,
+.representative-company__heading .section-title {
+    position: absolute;
+    left: 0;
+    bottom: 0;
+}
+
+.representative-company .company-list>div {
+    padding: 6px 0;
 }
 
 .representative-company .company-list dt,
@@ -2193,10 +2210,6 @@ a.contact-info-item__value:hover {
 
 @media (max-width: 900px) {
 
-    .representative-greeting-section {
-        padding: var(--sp-8) 0 0;
-    }
-
     .representative-company-section {
         padding: var(--sp-8) 0 var(--sp-12);
     }
@@ -2220,28 +2233,37 @@ a.contact-info-item__value:hover {
         gap: var(--sp-2);
     }
 
-    .representative-greeting,
     .representative-origin,
-    .representative-company {
+    .representative-company,
+    .representative-company__row {
         grid-template-columns: 1fr;
         gap: var(--sp-6);
     }
 
-    .representative-greeting {
-        padding: var(--sp-5) 0;
+    .representative-profile-row {
+        margin-top: var(--sp-10);
     }
 
     .representative-greeting__copy {
-        padding-top: 0;
+        margin-top: 0;
+        padding: var(--sp-5) 0 0;
         font-size: 0.8125rem;
     }
 
     .representative-company .company-list {
-        margin-top: var(--sp-5);
+        margin-top: 0;
     }
 
+    .representative-greeting__heading,
     .representative-company__heading {
+        position: static;
+        height: auto;
         margin-bottom: 0;
+    }
+
+    .representative-greeting__heading .section-title,
+    .representative-company__heading .section-title {
+        position: static;
     }
 
     .representative-origin {
